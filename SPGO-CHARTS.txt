@@ -1,0 +1,103 @@
+# SPGO-CHARTS.txt
+# WHAT IT IS : the specs (written words) of the two chart layouts shown on Style Book 3 - Charts. The page only formats this txt; change a spec HERE, never in index.html.
+# USED BY    : Go5.StyleBook3/index.html (the spec cards under each chart). Later: DSS Botan, DSS Fengshui Momo (they follow these specs).
+# NEEDS      : nothing.
+# IF DELETED : the page shows the charts but no spec cards.
+# FORMAT     : ### [[Title]]  small subtitle     then lines   Label: value   or   - note.   A colour like #980000 gets a small swatch automatically. # = note, not shown.
+# MEASURED FROM the two screenshots (Basic 798 x 684 px, Full 1682 x 1530 px). Sizes of text and fonts are ESTIMATES (marked).
+
+### [[Chart Words]]  the names used when you copy a place
+Square: one of the 9 big 3 x 3 blocks of the white area. Named by direction: SE S SW / E C W / NE N NW (South is on top)
+Lot: one cell inside a square. Named by its Lo Shu number: 4 9 2 / 3 5 7 / 8 1 6 (same pattern in every square)
+Lot 5: shows the square's direction label (SE, S, SW ...) instead of 5
+Ring 1: the outermost ring, dark red, kanji (四 九 二 ...)
+Ring 2: the second ring, orange-red, roman numerals (iv ix ii ...)
+Corner lot: a cell inside the four 2 x 2 corner blocks, written row-column, e.g. iv-iv or 四-iv
+Side cell: a ring cell beside the white area. Named: Ring, number, above / below / left of / right of, square
+Top / bottom / left / right: as seen on the chart (South on top)
+Clockwise: the way the hands of a clock move around the chart
+Notes:
+- Texts copied are always inside 【 】
+
+### [[Copy Icons]]  the two icons on every cell of the Full chart
+Applicable: Full Chart Layout (every cell)
+Icon above: 📑📑 on Lots, 📚 on ring cells = the GROUP this cell belongs to
+Icon below: 📑 = this ONE cell
+Lot (white area): one = 【Lot 6 of NW square】   group = 【All Lot 6s】
+Corner lot: one = 【Lot vi-vi】   group = the same lot in all 4 corners, e.g. 【All corner lots of the 2nd outer ring: ii-ii, iv-iv, vi-vi, viii-viii】
+Side cell: one = 【Ring 2 cell iv above S square】   group = the same spot on all 4 sides (a quarter turn each), listed in the text
+Notes:
+- Every cell of one group copies the SAME group text
+- First cell after a corner and last cell before a corner (clockwise) say so in the group text
+- Icons are not part of the chart design; they are only on this page
+
+### [[Basic Chart Layout]]  3 x 3 Lo Shu with one ring
+Applicable: DSS Botan, DSS Fengshui Momo (planned)
+Grid: 5 x 5 cells = 3 x 3 white + 1 ring
+Cell size: 150 x 128 px in the screenshot (wider than tall, about 1.17 : 1)
+Ring fill: #980000
+Ring text: #FFFFFF
+Ring font: handwritten brush style. I'M NOT CERTAIN, BUT it looks like Ink Free (Windows). Closest web font used here: Caveat Brush
+Ring text size: about 34% of the cell height (about 44 px on a 128 px cell). THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
+Ring text: the number of the lot next to it (4 9 2 / 4 3 8 / 2 7 6 / 8 1 6). The four corners show the corner number twice: 44, 22, 88, 66
+White area fill: #FFFFFF
+White area text: #000000
+White area font: Cormorant Garamond (old-style numbers: the 1 looks like a small capital I)
+White area text size: about 37% of the cell height (about 48 px on a 128 px cell). THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
+Ring cell borders: dotted, black, 1 px (dots 3 px, gaps 3 px)
+White area frame: solid, black, about 5 px
+White area dividers: solid, black, about 2 px
+Notes:
+- The white area has no fill colour on its cells in this layout
+
+### [[Full Chart Layout]]  9 squares of 9 lots with two rings
+Applicable: DSS Botan, DSS Fengshui Momo (planned)
+Grid: 13 x 13 cells = 9 x 9 white lots (3 x 3 squares) + Ring 2 + Ring 1
+Lot size: about 122 x 115 px in the screenshot (about 1.06 : 1)
+Ring cell widths: Ring 1 about 139 / 128 px, Ring 2 about 149 / 129 px (wider on the left and right so labels like viii-viii fit). All rows about 115 px
+Ring 1 fill: #980000
+Ring 2 fill: #CC4125
+Corner block (2 x 2): the corner lot where both parts are roman (iv-iv) is Ring 2 colour; the other three are Ring 1 colour
+Ring text: #FFFFFF
+Ring font: plain sans-serif (Arial / Calibri look); kanji in the system Chinese sans. THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
+Ring text size: about 35% of the row height (about 42 px on a 115 px row). THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
+Lot fill: #FFFFFF (Lot 5 of each square: direction colour, below)
+Lot text: #000000
+Lot font: Cormorant Garamond (same as Basic)
+Lot text size: about 35% of the row height (about 40 px on a 115 px row). THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
+Lot 5 label: the direction in capitals (SE S SW / E C W / NE N NW), same font and size as the numbers, black
+Ring cell borders: dotted, black, 1 px (dots 3 px, gaps 3 px)
+Lot borders (inside a square): solid, black, 1 px
+Square borders (between squares and around the white area): solid, black, 4 px
+Notes:
+- Reading order inside every square: 4 9 2 / 3 5 7 / 8 1 6 (Lot 5 = direction label)
+- Ring 1 and Ring 2 repeat the pattern of the lots beside them: top = lots 4 9 2, bottom = 8 1 6, left = 4 3 8, right = 2 7 6
+- Your Excel marks the top-left Lot 5 as NE; its green fill and its place (South on top) say SE, so this page shows SE. YOU SHOULD VERIFY THIS.
+
+### [[Direction Fills]]  Lot 5 of each square (Full layout)
+SE: #00FF00
+S: #9900FF
+SW: #F1C232
+E: #00FF00
+C: #F1C232
+W: #999999
+NE: #F1C232
+N: #0000FF
+NW: #999999
+Notes:
+- Same colour = same element: green wood (SE, E), purple fire (S), yellow earth (SW, C, NE), grey metal (W, NW), blue water (N)
+- Black text on blue N and purple S is dark on dark; kept as in your screenshot
+
+### [[Momo Star Buttons]]  head start from Go5.FengshuiMOMO (not the chart layouts above)
+Applicable: DSS Fengshui Momo (existing)
+Grid: 3 x 3 buttons, 84 x 84 px, gap 16 px
+Big view: 320 px square at most, corner radius 18 px
+Water (1): #A9DDF5
+Earth (2, 5, 8): #FFF1A6
+Wood (3, 4): #B4E8B8
+Metal (6, 7): #D6D9E0
+Fire (9): #E6A5C8
+Number colour: #000073
+Source: starcolors.txt of Go5.FengshuiMOMO
+Notes:
+- These element colours differ from the Direction Fills above; which one the chart uses is still to be decided

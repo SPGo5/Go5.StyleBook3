@@ -1,0 +1,276 @@
+<!-- === FILE: Style Book 3 - Charts  |  REPO: Go5.StyleBook3  |  upload it as "index.html" in that repo === -->
+<!--
+  WHAT IT IS : Style Book 3 - Charts. Shows the Basic and the Full chart layout with every spec, and a copy button on each cell of the Full chart
+               that copies a short description of that place (to paste into instructions).
+  USED BY    : you (read + copy); every chat that builds or fixes a chart app (DSS Botan, DSS Fengshui Momo).
+  NEEDS      : SPGO-CHARTS.txt (the specs, same folder), Go5.SHARED spgo-core.css / spgo-core.js / spgo-extras.js (header, footer, fonts).
+  IF DELETED : no chart style book; the apps keep working.
+  RULES      : 1. SPECS ARE IN SPGO-CHARTS.txt, not here.   2. Chart colours / sizes below are the numbers from that txt.   3. NEVER redeclare spgo-core.js globals with let/const/var.
+  NOT LOCKED (yet): Style Book 2 is admin-locked by Google sign-in; this first version is open. Lock it the same way when you want.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="only light">
+  <meta name="darkreader-lock">
+  <meta name="theme-color" content="#00004a">
+  <link rel="manifest" href="manifest.json">
+  <title>Style Book 3 - Charts</title>
+  <meta name="apple-mobile-web-app-title" content="Style Book 3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Style Book 3">
+  <meta property="og:title" content="Style Book 3 - Charts">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:wght@300;400;600&family=Cormorant+Garamond:wght@400;500;700&family=Caveat+Brush&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://spgo5.github.io/Go5.SHARED/spgo-core.css">
+<style>
+/* ── Style Book 3 only (everything else is shared) ── */
+.sc-wrap { position: relative; z-index: 1; width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 18px; }
+.sc-box { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+.sc-h { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 0.1em; color: var(--sky); }
+.sc-sub { font-family: 'Crimson Pro', serif; font-size: 13px; color: var(--text-mid); margin-bottom: 8px; }
+.sc-row { display: flex; gap: 10px; padding: 5px 0; border-top: 1px solid var(--border-dim); font-family: 'Crimson Pro', serif; font-size: 14px; line-height: 1.35; }
+.sc-row b { flex: 0 0 34%; max-width: 190px; font-weight: 600; color: var(--sky); }
+.sc-row span { flex: 1; color: var(--text); }
+.sc-note { padding: 3px 0 3px 12px; font-family: 'Crimson Pro', serif; font-size: 13px; color: var(--text-mid); text-indent: -10px; padding-left: 22px; }
+.sc-lab { padding-top: 6px; font-family: 'Crimson Pro', serif; font-size: 14px; font-weight: 600; color: var(--sky); }
+.sw { display: inline-block; width: 12px; height: 12px; margin: 0 4px 0 2px; border: 1px solid rgba(255,255,255,0.6); vertical-align: -1px; border-radius: 3px; }
+.sc-bar { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-bottom: 8px; font-family: 'Crimson Pro', serif; font-size: 13px; color: var(--text-mid); }
+.sc-bar button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--dim); color: var(--text); font-size: 18px; cursor: pointer; }
+.sc-bar button.fit { width: auto; padding: 0 10px; font-size: 13px; }
+.sc-scroll { overflow: auto; border-radius: 6px; background: #fff; max-width: 100%; width: fit-content; margin: 0 auto; }
+.sc-stage { transform-origin: 0 0; }
+/* the charts: colours and sizes come from SPGO-CHARTS.txt */
+.ch { display: grid; }
+.ch > div { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.ch .r1 { background: #980000; color: #fff; }
+.ch .r2 { background: #CC4125; color: #fff; }
+.ch .lot { background: #fff; color: #000; font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+.ch .dot { border: 1px dotted #000; }
+.ch .thin { border: 1px solid #000; }
+#chart-basic { grid-template-columns: repeat(5, 70px); grid-template-rows: repeat(5, 60px); }
+#chart-basic .r1 { font-family: 'Caveat Brush', cursive; font-size: 22px; }
+#chart-basic .lot { font-size: 26px; }
+#chart-full { grid-template-columns: 80px 92px repeat(9, 78px) 92px 80px; grid-template-rows: repeat(13, 78px); }
+#chart-full .r1, #chart-full .r2 { font-family: Arial, 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 19px; }
+#chart-full .lot { font-size: 25px; }
+.ch .t { line-height: 1.05; }
+.cp { border: 0; background: none; padding: 0 3px; font-size: 14px; line-height: 17px; cursor: pointer; color: inherit; }
+.cp:active { transform: scale(0.85); }
+.cp-sp { height: 17px; }
+.sc-copied { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); z-index: 99998; max-width: 90vw; padding: 10px 14px; border-radius: 10px; background: #fff; color: #000073; border: 2px solid var(--sky); font-family: 'Crimson Pro', serif; font-size: 14px; display: none; text-align: center; }
+</style>
+</head>
+<body>
+<div id="screen-sc-main" class="screen active" data-screen-name="Charts">
+  <div class="sp-page-bg"></div>
+  <div class="sp-page-bg-dim"></div>
+  <div class="sp-header" data-name="Style Book 3 - Charts" data-logo="" data-sub="Chart layouts"></div>
+  <div class="sc-wrap">
+    <div class="sc-box" id="sc-intro"></div>
+    <div class="sc-box">
+      <div class="sc-h">Basic Chart Layout</div>
+      <div class="sc-sub">3 x 3 with one ring</div>
+      <div class="sc-scroll"><div id="chart-basic" class="ch"></div></div>
+    </div>
+    <div id="sc-spec-basic"></div>
+    <div class="sc-box">
+      <div class="sc-h">Full Chart Layout</div>
+      <div class="sc-sub">Press the icon above a number = the group. Press the icon below = this one cell. The text is copied.</div>
+      <div class="sc-bar"><span id="sc-zoom-t">100%</span><button type="button" id="sc-zm">−</button><button type="button" id="sc-zp">+</button><button type="button" class="fit" id="sc-zf">Fit</button></div>
+      <div class="sc-scroll" id="sc-full-scroll"><div class="sc-stage" id="sc-stage"><div id="chart-full" class="ch"></div></div></div>
+    </div>
+    <div id="sc-spec-full"></div>
+    <div id="sc-spec-rest"></div>
+  </div>
+  <div class="sp-footer"></div>
+</div>
+<div class="sc-copied" id="sc-copied"></div>
+
+<script src="https://spgo5.github.io/Go5.SHARED/spgo-core.js"></script>
+<script src="https://spgo5.github.io/Go5.SHARED/spgo-extras.js"></script>
+<script>
+// ================================================================
+// Style Book 3 - Charts
+// ================================================================
+function renderScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => { s.classList.remove('active'); s.style.display = 'none'; });
+  const el = document.getElementById(screenId);
+  if (el) { el.style.display = 'flex'; el.classList.add('active'); window.scrollTo(0, 0); }
+}
+function goTo(screenId, _fromPopState) {
+  renderScreen(screenId);
+  if (!_fromPopState) { try { history.pushState({ spgoScreen: screenId }, '', location.pathname + location.search + location.hash); } catch(e) {} }
+}
+window.addEventListener('popstate', function(e) { if (e.state && e.state.spgoGuard) return; goTo((e.state && e.state.spgoScreen) || 'screen-sc-main', true); });
+if (!(window.SPGo && SPGo.homeGuard && SPGo.homeGuard({ home: 'screen-sc-main' }))) {
+  try { history.replaceState({ spgoScreen: 'screen-sc-main' }, '', location.pathname + location.search + location.hash); } catch(e) {}
+}
+
+// ── data of the charts (the numbers: SPGO-CHARTS.txt) ──
+const SQ = [['SE','S','SW'], ['E','C','W'], ['NE','N','NW']];                       // squares, South on top
+const SQC = { SE:'#00FF00', S:'#9900FF', SW:'#F1C232', E:'#00FF00', C:'#F1C232', W:'#999999', NE:'#F1C232', N:'#0000FF', NW:'#999999' };
+const LOT = [[4,9,2], [3,5,7], [8,1,6]];                                           // Lo Shu, same in every square
+const ROM = ['','i','ii','iii','iv','v','vi','vii','viii','ix'];
+const KAN = ['','一','二','三','四','五','六','七','八','九'];
+const CORNER_N = { tl: 4, tr: 2, bl: 8, br: 6 };
+const N = 13;
+
+function isCorner(r, c) { return (r <= 1 || r >= N - 2) && (c <= 1 || c >= N - 2); }
+function cornerText(r, c) {                                                        // e.g. iv-iv, 四-iv
+  const k = (r <= 1 ? 't' : 'b') + (c <= 1 ? 'l' : 'r'), n = CORNER_N[k];
+  const rowKan = (r === 0 || r === N - 1), colKan = (c === 0 || c === N - 1);
+  return { text: (rowKan ? KAN[n] : ROM[n]) + '-' + (colKan ? KAN[n] : ROM[n]), rowKan: rowKan, colKan: colKan };
+}
+function sideInfo(r, c) {                                                          // a ring cell beside the white area
+  const nearTop = r <= 1, nearBot = r >= N - 2, nearL = c <= 1;
+  const br = Math.floor((r - 2) / 3), bc = Math.floor((c - 2) / 3), i = (r - 2) % 3, j = (c - 2) % 3;
+  let side, num, sq, k;
+  if (nearTop)      { side = 'above';    num = LOT[0][j]; sq = SQ[0][bc]; k = 3 * bc + j; }
+  else if (nearBot) { side = 'below';    num = LOT[2][j]; sq = SQ[2][bc]; k = 3 * (2 - bc) + (2 - j); }
+  else if (nearL)   { side = 'left of';  num = LOT[i][0]; sq = SQ[br][0]; k = 3 * (2 - br) + (2 - i); }
+  else              { side = 'right of'; num = LOT[i][2]; sq = SQ[br][2]; k = 3 * br + i; }
+  const ring = (r === 0 || r === N - 1 || c === 0 || c === N - 1) ? 1 : 2, text = ring === 1 ? KAN[num] : ROM[num];
+  return { ring: ring, text: text, k: k, short: text + ' ' + side + ' ' + sq + ' square' };
+}
+function fullCell(r, c) {                                                          // everything about one cell of the 13 x 13 chart
+  const edge1 = (r === 0 || r === N - 1 || c === 0 || c === N - 1);
+  const edge2 = (r === 1 || r === N - 2 || c === 1 || c === N - 2);
+  if (!edge1 && !edge2) {                                                          // a lot
+    const br = Math.floor((r - 2) / 3), bc = Math.floor((c - 2) / 3), i = (r - 2) % 3, j = (c - 2) % 3, n = LOT[i][j], sq = SQ[br][bc];
+    return { kind: 'lot', text: n === 5 ? sq : String(n), bg: n === 5 ? SQC[sq] : '#fff',
+             one: '【Lot ' + n + ' of ' + sq + ' square】', all: '【All Lot ' + n + 's】' };
+  }
+  if (isCorner(r, c)) {                                                            // a 2 x 2 corner block
+    const ct = cornerText(r, c), cls = (!ct.rowKan && !ct.colKan) ? 'r2' : 'r1';
+    let all;
+    if (!ct.rowKan && !ct.colKan) all = '【All corner lots of the 2nd outer ring: ii-ii, iv-iv, vi-vi, viii-viii】';
+    else if (ct.rowKan && ct.colKan) all = '【All corner lots of the outermost ring (ring 1): 二-二, 四-四, 六-六, 八-八】';
+    else {
+      const o = orbit(r, c), first = o.some(function (p) { return p[0] === 0 && p[1] === 1; });
+      all = '【All corner-block lots at this spot: ' + o.map(function (p) { return cornerText(p[0], p[1]).text; }).join(', ') + ' (each is the lot right ' + (first ? 'after' : 'before') + ' a ring 1 corner lot, clockwise)】';
+    }
+    return { kind: 'corner', cls: cls, text: ct.text, one: '【Lot ' + ct.text + '】', all: all };
+  }
+  const si = sideInfo(r, c);
+  const tag = si.k === 0 ? ' (each is the first cell clockwise after a corner lot)' : si.k === 8 ? ' (each is the last cell clockwise before a corner lot)' : '';
+  return { kind: 'side', cls: si.ring === 1 ? 'r1' : 'r2', text: si.text,
+           one: '【Ring ' + si.ring + ' cell ' + si.short + '】',
+           all: '【All ring ' + si.ring + ' cells at this spot of each side: ' + orbit(r, c).map(function (p) { return sideInfo(p[0], p[1]).short; }).join(', ') + tag + '】' };
+}
+function orbit(r, c) {                                                             // the same spot after each quarter turn clockwise, listed from the top-most
+  const o = []; let p = [r, c];
+  for (let t = 0; t < 4; t++) { o.push(p); p = [p[1], N - 1 - p[0]]; }
+  o.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+  return o;
+}
+
+function copyText(t) {
+  const done = function () { const b = document.getElementById('sc-copied'); b.textContent = 'Copied: ' + t; b.style.display = 'block'; clearTimeout(copyText._t); copyText._t = setTimeout(function () { b.style.display = 'none'; }, 3200); };
+  try { navigator.clipboard.writeText(t).then(done, function () { fallback(); }); } catch (e) { fallback(); }
+  function fallback() { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); done(); }
+}
+function icon(txt, text, tip) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'cp'; b.textContent = txt; b.title = tip; b.setAttribute('aria-label', tip + ': ' + text);
+  b.onclick = function (e) { e.stopPropagation(); copyText(text); }; return b;
+}
+
+function buildFull() {
+  const g = document.getElementById('chart-full'); g.innerHTML = '';
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const x = fullCell(r, c), d = document.createElement('div');
+    d.className = x.kind === 'lot' ? 'lot thin' : x.cls + ' dot';
+    if (x.kind === 'lot' && x.bg) d.style.background = x.bg;
+    // thick square borders
+    if (x.kind === 'lot') {
+      if ((c - 2) % 3 === 0) d.style.borderLeft = '4px solid #000';
+      if ((c - 2) % 3 === 2) d.style.borderRight = '4px solid #000';
+      if ((r - 2) % 3 === 0) d.style.borderTop = '4px solid #000';
+      if ((r - 2) % 3 === 2) d.style.borderBottom = '4px solid #000';
+    }
+    const dbl = x.kind === 'lot' ? '📑📑' : '📚';
+    d.appendChild(icon(dbl, x.all, 'Group'));
+    const t = document.createElement('div'); t.className = 't'; t.textContent = x.text; d.appendChild(t);
+    d.appendChild(icon('📑', x.one, 'This cell'));
+    g.appendChild(d);
+  }
+}
+function buildBasic() {
+  const g = document.getElementById('chart-basic'); g.innerHTML = '';
+  const top = ['44',4,9,2,'22'], mid = [[4,[4,9,2],2],[3,[3,5,7],7],[8,[8,1,6],6]], bot = ['88',8,1,6,'66'];
+  top.forEach(function (v) { cell(v, 'r1 dot'); });
+  mid.forEach(function (row) { cell(row[0], 'r1 dot'); row[1].forEach(function (v, j) { cell(v, 'lot', j, row); }); cell(row[2], 'r1 dot'); });
+  bot.forEach(function (v) { cell(v, 'r1 dot'); });
+  function cell(v, cls) { const d = document.createElement('div'); d.className = cls; d.textContent = v; g.appendChild(d); }
+  // white area: 5 px frame, 2 px dividers
+  const cs = g.children;
+  for (let r = 1; r <= 3; r++) for (let c = 1; c <= 3; c++) {
+    const d = cs[r * 5 + c];
+    d.style.borderStyle = 'solid'; d.style.borderColor = '#000'; d.style.borderWidth = '2px';
+    if (c === 1) d.style.borderLeftWidth = '5px'; if (c === 3) d.style.borderRightWidth = '5px';
+    if (r === 1) d.style.borderTopWidth = '5px'; if (r === 3) d.style.borderBottomWidth = '5px';
+  }
+}
+
+// ── zoom of the full chart ──
+let zoom = 1;
+function applyZoom() {
+  const st = document.getElementById('sc-stage'), ch = document.getElementById('chart-full');
+  const w = ch.offsetWidth, h = ch.offsetHeight;
+  st.style.transform = 'scale(' + zoom + ')'; st.style.width = w + 'px'; st.style.height = h + 'px';
+  st.parentNode.style.height = Math.min(h * zoom, 640) + 'px';
+  document.getElementById('sc-zoom-t').textContent = Math.round(zoom * 100) + '%';
+}
+function setZoom(z) { zoom = Math.max(0.4, Math.min(1.5, z)); applyZoom(); fixBox(); }
+function fixBox() {                                                                // the scroll box must grow to the scaled size
+  const sc = document.getElementById('sc-full-scroll'), st = document.getElementById('sc-stage'), ch = document.getElementById('chart-full');
+  st.style.marginRight = (ch.offsetWidth * (zoom - 1)) + 'px'; st.style.marginBottom = (ch.offsetHeight * (zoom - 1)) + 'px';
+}
+document.getElementById('sc-zm').onclick = function () { setZoom(zoom - 0.1); };
+document.getElementById('sc-zp').onclick = function () { setZoom(zoom + 0.1); };
+document.getElementById('sc-zf').onclick = function () { const sc = document.getElementById('sc-full-scroll'); setZoom((sc.clientWidth - 2) / document.getElementById('chart-full').offsetWidth); };
+
+// ── spec cards from SPGO-CHARTS.txt ──
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function swatch(s) { return esc(s).replace(/(#[0-9a-fA-F]{6})\b/g, '<i class="sw" style="background:$1"></i>$1'); }
+function parseSpecs(t) {
+  const cards = []; let cur = null;
+  String(t).split(/\r?\n/).forEach(function (ln) {
+    const h = /^###\s*\[\[(.+?)\]\]\s*(.*)$/.exec(ln);
+    if (h) { cur = { title: h[1], sub: h[2], lines: [] }; cards.push(cur); return; }
+    if (!ln.trim() || ln.charAt(0) === '#') return;
+    if (cur) cur.lines.push(ln);
+  });
+  return cards;
+}
+function drawCard(c) {
+  const box = document.createElement('div'); box.className = 'sc-box';
+  let html = '<div class="sc-h">' + esc(c.title) + '</div><div class="sc-sub">' + esc(c.sub) + '</div>';
+  c.lines.forEach(function (ln) {
+    if (ln.charAt(0) === '-') html += '<div class="sc-note">• ' + swatch(ln.replace(/^-\s*/, '')) + '</div>';
+    else if (/^[^:]+:\s*$/.test(ln)) html += '<div class="sc-lab">' + esc(ln) + '</div>';
+    else { const m = /^([^:]+):\s*(.*)$/.exec(ln); html += m ? '<div class="sc-row"><b>' + esc(m[1]) + '</b><span>' + swatch(m[2]) + '</span></div>' : '<div class="sc-note">' + esc(ln) + '</div>'; }
+  });
+  box.innerHTML = html; return box;
+}
+function loadSpecs() {
+  fetch('SPGO-CHARTS.txt', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }).then(function (t) {
+    const cards = parseSpecs(t), by = {}; cards.forEach(function (c) { by[c.title] = c; });
+    const put = function (id, titles) { const el = document.getElementById(id); titles.forEach(function (n) { if (by[n]) el.appendChild(drawCard(by[n])); }); };
+    const intro = document.getElementById('sc-intro');
+    ['Chart Words', 'Copy Icons'].forEach(function (n) { if (by[n]) { const d = drawCard(by[n]); d.style.marginBottom = '12px'; intro.parentNode.insertBefore(d, intro); } });
+    intro.remove();
+    put('sc-spec-basic', ['Basic Chart Layout']);
+    put('sc-spec-full', ['Full Chart Layout', 'Direction Fills']);
+    put('sc-spec-rest', ['Momo Star Buttons']);
+    if (!cards.length) document.getElementById('sc-spec-full').innerHTML = '<div class="sc-box sc-sub">SPGO-CHARTS.txt was not found next to this page.</div>';
+  });
+}
+
+buildBasic(); buildFull(); loadSpecs();
+window.addEventListener('load', function () { const sc = document.getElementById('sc-full-scroll'); setTimeout(function () { setZoom(Math.min(1, (sc.clientWidth - 2) / document.getElementById('chart-full').offsetWidth) < 0.75 ? 0.8 : 1); }, 300); });
+</script>
+</body>
+</html>

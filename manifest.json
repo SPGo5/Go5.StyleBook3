@@ -1,0 +1,11 @@
+{
+  "name": "Style Book 3 - Charts",
+  "short_name": "Style Book 3",
+  "description": "SPGo chart layouts (Basic and Full) with copy buttons for describing a place",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000073",
+  "theme_color": "#00004a",
+  "icons": []
+}
