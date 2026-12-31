@@ -19,17 +19,21 @@ Clockwise: the way the hands of a clock move around the chart
 Notes:
 - Texts copied are always inside 【 】
 
-### [[Copy Icons]]  the two icons on every cell of the Full chart
-Applicable: Full Chart Layout (every cell)
-Icon above: 📑📑 on Lots, 📚 on ring cells = the GROUP this cell belongs to
-Icon below: 📑 = this ONE cell
-Lot (white area): one = 【Lot 6 of NW square】   group = 【All Lot 6s】
-Corner lot: one = 【Lot vi-vi】   group = the same lot in all 4 corners, e.g. 【All corner lots of the 2nd outer ring: ii-ii, iv-iv, vi-vi, viii-viii】
-Side cell: one = 【Ring 2 cell iv above S square】   group = the same spot on all 4 sides (a quarter turn each), listed in the text
+### [[Copy Buttons]]  hover a cell of either chart (desktop)
+Applicable: Basic Chart Layout and Full Chart Layout (every cell)
+Hover a cell: it shows two halves. Top half 📑📑 (📚 on ring cells) = the GROUP. Bottom half 📑 = this ONE cell
+Under the chart: the exact text that the half under the mouse would copy; the cells of the group light up
+Click: the text goes to the clipboard
+Full chart, lot: one = 【Lot 6 of NW square】   group = 【All Lot 6s】
+Full chart, corner lot: one = 【Lot vi-vi】   group = the same lot in all 4 corners, e.g. 【All corner lots of the 2nd outer ring: ii-ii, iv-iv, vi-vi, viii-viii】
+Full chart, side cell: one = 【Ring 2 cell iv above S square】   group = the same spot on all 4 sides (a quarter turn each), listed in the text
+Basic chart, lot: one = 【Basic Lot 6】   group = 【All Basic lots】
+Basic chart, corner: one = 【Basic corner 66】   group = 【All 4 Basic corners: 22, 44, 66, 88】
+Basic chart, side cell: one = 【Basic ring cell below Lot 6】   group = the same spot on all 4 sides
 Notes:
 - Every cell of one group copies the SAME group text
 - First cell after a corner and last cell before a corner (clockwise) say so in the group text
-- Icons are not part of the chart design; they are only on this page
+- The buttons are only on this page; they are not part of the chart design
 
 ### [[Basic Chart Layout]]  3 x 3 Lo Shu with one ring
 Applicable: DSS Botan, DSS Fengshui Momo (planned)
