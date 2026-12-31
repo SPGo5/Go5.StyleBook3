@@ -2,7 +2,7 @@
 # WHAT IT IS : name / logo / sub-line / tab icon of Style Book 3 - Charts.   USED BY: index.html (header).   IF DELETED: the built-in name is used, nothing breaks.
 # Format:   name | text      One line each. # = note. Keep the  |  . Logo = a DIRECT image link.
 name | Style Book 3 - Charts
-logo |
+logo | https://i.postimg.cc/xdMpQc0x/1000081369.png
 sub | Chart layouts
 # Small picture for the browser tab, bookmark and home screen (a DIRECT image link, about 192 x 192).
-favicon |
+favicon | https://i.postimg.cc/xdMpQc0x/1000081369.png
