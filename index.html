@@ -44,6 +44,12 @@
 .sc-row span { flex: 1; color: var(--text); }
 .sc-note { padding: 3px 0 3px 22px; font-family: 'Crimson Pro', serif; font-size: 13px; color: var(--text-mid); text-indent: -10px; }
 .sc-lab { padding-top: 6px; font-family: 'Crimson Pro', serif; font-size: 14px; font-weight: 600; color: var(--sky); }
+.cb { border: 0; background: none; padding: 0 4px; margin-left: 4px; font-size: 13px; cursor: pointer; vertical-align: 1px; }
+.cb:hover { background: rgba(255,255,255,0.2); border-radius: 4px; }
+.fn { font-size: 16px; color: #fff; }
+.sc-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; margin: 6px 0 16px; }
+.sc-top img { height: 46px; width: auto; }
+.sc-top .t { font-family: 'Cinzel', serif; font-size: 24px; letter-spacing: 0.1em; color: #fff; }
 .sw { display: inline-block; width: 12px; height: 12px; margin: 0 4px 0 2px; border: 1px solid rgba(255,255,255,0.6); vertical-align: -1px; border-radius: 3px; }
 .sc-stage { display: flex; justify-content: center; }
 .sc-status { margin-top: 8px; min-height: 44px; padding: 8px 12px; border-radius: 10px; background: var(--dim2); border: 1px solid var(--border-dim); font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text); line-height: 1.35; word-break: break-word; }
@@ -73,7 +79,7 @@
 <div id="screen-sc-main" class="screen active" data-screen-name="Charts">
   <div class="sp-page-bg"></div>
   <div class="sp-page-bg-dim"></div>
-  <div class="sp-header" data-name="Style Book 3 - Charts" data-logo="https://i.postimg.cc/xdMpQc0x/1000081369.png" data-sub="Chart layouts"></div>
+  <div class="sc-top"><img id="sc-logo" data-link="logo-stylebook" data-alt-emoji="📘" alt=""><div class="t">SPGo Style Book 3 - Charts</div></div>   <!-- logo: Go5.SHARED/links.txt  logo-stylebook (same as Style Book 2) -->
   <div class="sc-app">
     <div class="sc-side" id="sc-side"></div>
     <div class="sc-main">
@@ -245,7 +251,17 @@ function sizeBasic() {
 
 // ── spec cards from SPGO-CHARTS.txt ──
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-function swatch(s) { return esc(s).replace(/(#[0-9a-fA-F]{6})\b/g, '<i class="sw" style="background:$1"></i>$1'); }
+function cbtn(v) { return '<button type="button" class="cb" data-copy="' + v + '" title="Copy ' + v + '">📑</button>'; }
+function swatch(s) {                                                               // colours get a swatch + copy button; {Font Name} gets its own look + copy button
+  return esc(s).replace(/(#[0-9a-fA-F]{6})\b/g, function (m) { return '<i class="sw" style="background:' + m + '"></i>' + m + cbtn(m); })
+               .replace(/\{([^}]+)\}/g, function (m, f) { return '<span class="fn" style="font-family:\'' + f + '\', sans-serif">' + f + '</span>' + cbtn(f); });
+}
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('.cb'); if (!b) return;
+  const v = b.getAttribute('data-copy'), ok = function () { b.textContent = '✔'; setTimeout(function () { b.textContent = '📑'; }, 1100); };
+  try { navigator.clipboard.writeText(v).then(ok, fb); } catch (x) { fb(); }
+  function fb() { const a = document.createElement('textarea'); a.value = v; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (x) {} a.remove(); ok(); }
+});
 function parseSpecs(t) {
   const cards = []; let cur = null;
   String(t).split(/\r?\n/).forEach(function (ln) {
@@ -293,6 +309,7 @@ const HINT = 'Hover a cell: the <b>top half</b> shows the group text, the <b>bot
 drawChart(document.getElementById('chart-basic'), NB, basicCell, document.getElementById('st-basic'));
 drawChart(document.getElementById('chart-full'), NF, fullCell, document.getElementById('st-full'));
 loadSpecs(); showSec('full');
+try { SPGo.applyLinks(document.querySelector('.sc-top')); } catch (e) {}   // the logo comes from links.txt like everywhere
 window.addEventListener('resize', function () { sizeBasic(); sizeFull(); });
 window.addEventListener('load', function () { setTimeout(function () { showSec(curSec); }, 700); });   // the header finishes drawing after load: line the chart up again
 </script>
