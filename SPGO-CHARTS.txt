@@ -3,7 +3,7 @@
 # USED BY    : Go5.StyleBook3/index.html (the spec cards under each chart). Later: DSS Botan, DSS Fengshui Momo (they follow these specs).
 # NEEDS      : nothing.
 # IF DELETED : the page shows the charts but no spec cards.
-# FORMAT     : ### [[Title]]  small subtitle     then lines   Label: value   or   - note.   A colour like #980000 gets a small swatch automatically. # = note, not shown.
+# FORMAT     : ### [[Title]]  small subtitle     then lines   Label: value   or   - note.   A colour like #980000 gets a swatch + copy button automatically; a font name written {Like This} gets a copy button. # = note, not shown.
 # MEASURED FROM the two screenshots (Basic 798 x 684 px, Full 1682 x 1530 px). Sizes of text and fonts are ESTIMATES (marked).
 
 ### [[Chart Words]]  the names used when you copy a place
@@ -41,12 +41,12 @@ Grid: 5 x 5 cells = 3 x 3 white + 1 ring
 Cell size: 150 x 128 px in the screenshot (wider than tall, about 1.17 : 1)
 Ring fill: #980000
 Ring text: #FFFFFF
-Ring font: handwritten brush style. I'M NOT CERTAIN, BUT it looks like Ink Free (Windows). Closest web font used here: Caveat Brush
+Ring font: handwritten brush style. I'M NOT CERTAIN, BUT it looks like {Ink Free} (Windows). Closest web font used here: {Caveat Brush}
 Ring text size: about 34% of the cell height (about 44 px on a 128 px cell). THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
 Ring text: the number of the lot next to it (4 9 2 / 4 3 8 / 2 7 6 / 8 1 6). The four corners show the corner number twice: 44, 22, 88, 66
 White area fill: #FFFFFF
 White area text: #000000
-White area font: Cormorant Garamond (old-style numbers: the 1 looks like a small capital I)
+White area font: {Cormorant Garamond} (old-style numbers: the 1 looks like a small capital I)
 White area text size: about 37% of the cell height (about 48 px on a 128 px cell). THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
 Ring cell borders: dotted, black, 1 px (dots 3 px, gaps 3 px)
 White area frame: solid, black, about 5 px
@@ -63,11 +63,11 @@ Ring 1 fill: #980000
 Ring 2 fill: #CC4125
 Corner block (2 x 2): the corner lot where both parts are roman (iv-iv) is Ring 2 colour; the other three are Ring 1 colour
 Ring text: #FFFFFF
-Ring font: plain sans-serif (Arial / Calibri look); kanji in the system Chinese sans. THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
+Ring font: plain sans-serif ({Arial} / {Calibri} look); kanji in the system Chinese sans. THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
 Ring text size: about 35% of the row height (about 42 px on a 115 px row). THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
 Lot fill: #FFFFFF (Lot 5 of each square: direction colour, below)
 Lot text: #000000
-Lot font: Cormorant Garamond (same as Basic)
+Lot font: {Cormorant Garamond} (same as Basic)
 Lot text size: about 35% of the row height (about 40 px on a 115 px row). THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
 Lot 5 label: the direction in capitals (SE S SW / E C W / NE N NW), same font and size as the numbers, black
 Ring cell borders: dotted, black, 1 px (dots 3 px, gaps 3 px)
