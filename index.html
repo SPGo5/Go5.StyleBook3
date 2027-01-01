@@ -5,7 +5,8 @@
   NEEDS      : SPGO-CHARTS.txt (the specs, same folder), Go5.SHARED spgo-core.css / spgo-core.js / spgo-extras.js (header, footer, fonts).
   IF DELETED : no chart style book; the apps keep working.
   RULES      : 1. SPECS ARE IN SPGO-CHARTS.txt, not here.   2. Chart colours / sizes below are the numbers from that txt.   3. NEVER redeclare spgo-core.js globals with let/const/var.
-  NOT LOCKED YET: to be locked + laid out exactly like Style Book 2 (waiting for the current Go5.StyleBook2 index.html).
+  LOCK       : Google sign-in, admins only (Apps Script action adminCheck = Admin Check.gs, same as Style Book 2). Needs the Google Cloud redirect URI https://spgo5.github.io/Go5.StyleBook3/index.html
+  LAYOUT     : like Style Book 2: top bar (logo + title, Find box on the right), menu (anchors) on the left, content. Fonts = the common SPGo fonts.
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -29,13 +30,22 @@
   <link rel="stylesheet" href="https://spgo5.github.io/Go5.SHARED/spgo-core.css">
 <style>
 /* ── Style Book 3 only (everything else is shared) ── */
-.sc-app { position: relative; z-index: 1; width: 100%; display: flex; gap: 18px; align-items: flex-start; padding-bottom: 100vh; }
-.sc-side { flex: 0 0 210px; position: sticky; top: 16px; display: flex; flex-direction: column; gap: 6px; }
-.sc-side button { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--dim2); color: var(--text); font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.06em; cursor: pointer; }
-.sc-side button.on { background: rgba(0,191,255,0.18); border-color: var(--sky); color: var(--sky); }
-.sc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.sc-sec { display: none; flex-direction: column; gap: 14px; }
-.sc-sec.on { display: flex; }
+#screen-sc-login { justify-content: center; text-align: center; }
+.sc-topbar { position: fixed; left: 0; right: 0; top: 0; z-index: 50; height: 60px; display: none; align-items: center; gap: 14px; padding: 0 70px 0 20px; background: #00004a; border-bottom: 1px solid var(--border); }
+body.sc-in .sc-topbar { display: flex; }
+.sc-topbar img { height: 36px; width: auto; }
+.sc-topbar .t { font-family: 'Cinzel', serif; font-size: 20px; letter-spacing: 0.1em; color: #fff; white-space: nowrap; }
+.sc-find { margin-left: auto; width: 280px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--dim2); color: #fff; font-family: 'Crimson Pro', serif; font-size: 15px; }
+.sc-find::placeholder { color: var(--text-mid); }
+.sc-app { position: relative; z-index: 1; width: 100%; display: flex; gap: 18px; align-items: flex-start; padding: 70px 0 60vh; }
+.sc-side { position: fixed; left: 20px; top: 76px; width: 210px; display: none; flex-direction: column; gap: 6px; z-index: 40; }
+body.sc-in .sc-side { display: flex; }
+.sc-side a { display: block; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--dim2); color: var(--text); text-decoration: none; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.06em; }
+.sc-side a.on { background: rgba(0,191,255,0.18); border-color: var(--sky); color: var(--sky); }
+.sc-main { flex: 1; min-width: 0; margin-left: 228px; display: flex; flex-direction: column; gap: 16px; }
+.sc-sec { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 72px; }
+.sc-hide { display: none !important; }
+.sc-none { font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text-mid); padding: 10px; }
 .sc-box { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
 .sc-h { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 0.1em; color: var(--sky); }
 .sc-sub { font-family: 'Crimson Pro', serif; font-size: 13px; color: var(--text-mid); margin-bottom: 8px; }
@@ -47,9 +57,6 @@
 .cb { border: 0; background: none; padding: 0 4px; margin-left: 4px; font-size: 13px; cursor: pointer; vertical-align: 1px; }
 .cb:hover { background: rgba(255,255,255,0.2); border-radius: 4px; }
 .fn { font-size: 16px; color: #fff; }
-.sc-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; margin: 6px 0 16px; }
-.sc-top img { height: 46px; width: auto; }
-.sc-top .t { font-family: 'Cinzel', serif; font-size: 24px; letter-spacing: 0.1em; color: #fff; }
 .sw { display: inline-block; width: 12px; height: 12px; margin: 0 4px 0 2px; border: 1px solid rgba(255,255,255,0.6); vertical-align: -1px; border-radius: 3px; }
 .sc-stage { display: flex; justify-content: center; }
 .sc-status { margin-top: 8px; min-height: 44px; padding: 8px 12px; border-radius: 10px; background: var(--dim2); border: 1px solid var(--border-dim); font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text); line-height: 1.35; word-break: break-word; }
@@ -76,19 +83,80 @@
 </style>
 </head>
 <body>
-<div id="screen-sc-main" class="screen active" data-screen-name="Charts">
+
+<!-- Profile pic corner -->
+<div id="profile-corner" onclick="toggleLogoutPopup()">
+  <img id="profile-corner-img" src="" alt="">
+  <div id="profile-corner-code"></div>
+</div>
+<div id="logout-popup">
+  <button class="btn-blue" onclick="showProfilePicUploader()">👤 Change profile pic</button>
+  <button class="btn-blue" onclick="useDefaultProfilePic()">👤 Use default profile pic</button>
+  <button onclick="doLogout()">⟵ Log out</button>
+</div>
+
+<!-- Profile Pic Uploader Modal -->
+<div id="profile-pic-modal" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,40,0.92); flex-direction:column; align-items:center; justify-content:center; padding:24px;">
+  <div style="background:#000073; border:1px solid rgba(0,191,255,0.3); border-radius:16px; padding:24px; width:100%; max-width:380px; display:flex; flex-direction:column; align-items:center; gap:16px;">
+    <div style="font-family:'Cinzel',serif; font-size:14px; color:var(--sky,#00BFFF); letter-spacing:0.12em;">Change Profile Pic</div>
+    <div class="sp-hint sp-warn" style="margin:0;">Replacing this photo permanently deletes it. There's no profile album like Facebook.</div>
+    <div id="ppu-step1" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:12px;">
+      <label style="width:100%; padding:14px; background:rgba(0,191,255,0.1); border:1px dashed rgba(0,191,255,0.4); border-radius:10px; text-align:center; cursor:pointer; font-family:'Crimson Pro',serif; font-size:14px; color:#00BFFF;">
+        📁 Pick a photo
+        <input type="file" accept="image/*" id="ppu-file-input" style="display:none;" onchange="ppuFileChosen(this)">
+      </label>
+    </div>
+    <div id="ppu-step2" style="display:none; width:100%; flex-direction:column; align-items:center; gap:12px;">
+      <div class="sp-hint" style="margin:0;">Drag to reposition · Pinch or scroll to zoom</div>
+      <div class="sp-hint" style="margin:-6px 0 0;">Tap the circle to pick a different photo</div>
+      <div id="ppu-crop-wrap" style="position:relative; width:260px; height:260px; border-radius:50%; overflow:hidden; border:3px solid rgba(204,255,0,0.8); cursor:grab; touch-action:none; flex-shrink:0;" ondblclick="document.getElementById('ppu-file-input').click()">
+        <img id="ppu-img" style="position:absolute; transform-origin:top left;" draggable="false">
+      </div>
+      <div style="display:flex; gap:10px; width:100%;">
+        <button data-tip="zoom-out" onclick="ppuZoom(-0.1)" style="flex:1; padding:10px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); color:white; border-radius:8px; font-size:18px; cursor:pointer;">−</button>
+        <button data-tip="zoom-in" onclick="ppuZoom(0.1)" style="flex:1; padding:10px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); color:white; border-radius:8px; font-size:18px; cursor:pointer;">+</button>
+      </div>
+      <button id="ppu-fit-btn" onclick="ppuFitObject()" style="width:100%; padding:10px; background:rgba(204,255,0,0.12); border:1px solid rgba(204,255,0,0.5); color:#ccff00; border-radius:8px; font-family:'Cinzel',serif; font-size:12px; letter-spacing:0.1em; cursor:pointer;">⊡ Fit object inside circle</button>
+      <button onclick="ppuUpload()" id="ppu-upload-btn" style="width:100%; padding:14px; background:#00BFFF; color:#000073; font-family:'Cinzel',serif; font-size:13px; font-weight:700; border:none; border-radius:10px; cursor:pointer; letter-spacing:0.1em;">Save & Upload</button>
+      <div id="ppu-status" style="font-family:'Crimson Pro',serif; font-size:13px; color:rgba(255,255,255,0.7); font-style: normal; text-align:center; min-height:20px;"></div>
+    </div>
+    <button onclick="closePpuModal()" style="background:none; border:none; color:rgba(255,255,255,0.4); font-family:'Cinzel',serif; font-size:11px; cursor:pointer; letter-spacing:0.1em;">✕ Cancel</button>
+  </div>
+</div>
+
+
+<div class="sc-topbar"><img id="sc-logo" data-link="logo-stylebook" data-alt-emoji="📘" alt=""><div class="t">SPGo Style Book 3 - Charts</div><input class="sc-find" id="sc-find" type="search" placeholder="Find" autocomplete="off"></div>
+
+<!-- LOGIN (admins only) -->
+<div id="screen-sc-login" class="screen active" data-screen-name="Login">
+  <div class="sp-header" data-name="Style Book 3 - Charts" data-logo="" data-sub="Admins only"></div>
+  <div class="card" onclick="startGoogleLogin()" style="max-width:320px;width:100%;justify-content:center;gap:12px;cursor:pointer;">
+    <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+    <span style="font-family:'Cinzel',serif;font-size:14px;color:white;">Sign in with Google</span>
+  </div>
+  <div id="login-error-sc" class="sp-status" style="margin-top:16px;display:none;max-width:320px;text-align:center;"></div>
+  <div class="sp-footer"></div>
+</div>
+
+<!-- VERIFYING -->
+<div id="screen-sc-verify" class="screen" style="justify-content:center;gap:20px;" data-screen-name="Verifying">
+  <img src="" class="sp-loading-img" style="width:80px;height:auto;object-fit:contain;">
+  <div class="sp-loading">Loading…</div>
+</div>
+
+<!-- STYLE BOOK: menu on the left (anchors), content on the right -->
+<div id="screen-sc-main" class="screen" data-screen-name="Charts">
   <div class="sp-page-bg"></div>
   <div class="sp-page-bg-dim"></div>
-  <div class="sc-top"><img id="sc-logo" data-link="logo-stylebook" data-alt-emoji="📘" alt=""><div class="t">SPGo Style Book 3 - Charts</div></div>   <!-- logo: Go5.SHARED/links.txt  logo-stylebook (same as Style Book 2) -->
   <div class="sc-app">
     <div class="sc-side" id="sc-side"></div>
-    <div class="sc-main">
-      <div class="sc-sec" id="sec-basic">
+    <div class="sc-main" id="sc-content">
+      <div class="sc-sec" id="sec-basic" data-find="basic chart layout">
         <div class="sc-box"><div class="sc-h">Basic Chart Layout</div><div class="sc-sub">3 x 3 with one ring. Hover a cell: top half = group, bottom half = this one cell.</div>
           <div class="sc-stage"><div id="chart-basic" class="ch"></div></div><div class="sc-status" id="st-basic"></div></div>
         <div id="spec-basic"></div>
       </div>
-      <div class="sc-sec" id="sec-full">
+      <div class="sc-sec" id="sec-full" data-find="full chart layout">
         <div class="sc-box"><div class="sc-h">Full Chart Layout</div><div class="sc-sub">Hover a cell: top half = group, bottom half = this one cell.</div>
           <div class="sc-stage"><div id="chart-full" class="ch"></div></div><div class="sc-status" id="st-full"></div></div>
         <div id="spec-full"></div>
@@ -96,6 +164,7 @@
       <div class="sc-sec" id="sec-words"><div id="spec-words"></div></div>
       <div class="sc-sec" id="sec-fills"><div id="spec-fills"></div></div>
       <div class="sc-sec" id="sec-momo"><div id="spec-momo"></div></div>
+      <div class="sc-none sc-hide" id="sc-none">Nothing found.</div>
     </div>
   </div>
   <div class="sp-footer"></div>
@@ -111,6 +180,8 @@ function renderScreen(screenId) {
   document.querySelectorAll('.screen').forEach(s => { s.classList.remove('active'); s.style.display = 'none'; });
   const el = document.getElementById(screenId);
   if (el) { el.style.display = 'flex'; el.classList.add('active'); window.scrollTo(0, 0); }
+  document.body.classList.toggle('sc-in', screenId === 'screen-sc-main');
+  if (screenId === 'screen-sc-main') setTimeout(function () { sizeAll(); if (window.SPGo && SPGo.applyLinks) SPGo.applyLinks(document.querySelector('.sc-topbar')); }, 50);
 }
 function goTo(screenId, _fromPopState) {
   renderScreen(screenId);
@@ -120,6 +191,77 @@ window.addEventListener('popstate', function(e) { if (e.state && e.state.spgoGua
 if (!(window.SPGo && SPGo.homeGuard && SPGo.homeGuard({ home: 'screen-sc-main' }))) {
   try { history.replaceState({ spgoScreen: 'screen-sc-main' }, '', location.pathname + location.search + location.hash); } catch(e) {}
 }
+
+// ── JSONP helper ──
+function gasJsonp(params, onSuccess, onError, timeoutMs) {
+  const cbName = 'gasCB_' + Date.now() + '_' + Math.floor(Math.random()*9999);
+  const script = document.createElement('script');
+  const timer = setTimeout(() => { cleanup(); if (onError) onError('Timeout'); }, timeoutMs || 15000);
+  function cleanup() { clearTimeout(timer); delete window[cbName]; if (script.parentNode) script.parentNode.removeChild(script); }
+  window[cbName] = function(data) { cleanup(); onSuccess(data); };
+  script.onerror = function() { cleanup(); if (onError) onError('Script load failed'); };
+  document.head.appendChild(script);
+  script.src = GAS_URL + '?' + params + '&callback=' + cbName;
+}
+
+// ── Login: Google sign-in, ADMINS ONLY (Apps Script action adminCheck checks the Google token on the server) ──
+const SC_ADMIN_KEY = 'sc3_admin_ok', SC_ADMIN_DAYS = 7;
+function showLoginError(msg) { const el = document.getElementById('login-error-sc'); if (el) { el.textContent = msg; el.style.display = 'block'; } goTo('screen-sc-login'); }
+function scRedirectUri() { let p = window.location.pathname; if (p.charAt(p.length - 1) === '/') p += 'index.html'; return window.location.origin + p; }
+function startGoogleLogin() {
+  const el = document.getElementById('login-error-sc'); if (el) el.style.display = 'none';
+  const params = new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: scRedirectUri(), response_type: 'token', scope: 'email profile', prompt: 'select_account' });
+  window.location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + params.toString();
+}
+function scEnter(email) {
+  currentUser = email; currentUserName = email; currentTier = 1; isGuest = false;
+  try { updateProfileCorner(); } catch(e) {}
+  goTo('screen-sc-main');
+}
+async function validateWithToken(token) {
+  goTo('screen-sc-verify');
+  try {
+    const resp = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + token } });
+    if (!resp.ok) { showLoginError('Google userinfo failed: ' + resp.status); return; }
+    const email = (await resp.json()).email;
+    if (!email) { showLoginError('Could not get your email. Please try again.'); return; }
+    gasJsonp('action=adminCheck&token=' + encodeURIComponent(token), function(data) {
+      if (data && (data.admin === true || data.isAdmin === true)) {          // only an explicit admin answer opens the page
+        try { localStorage.setItem(SC_ADMIN_KEY, JSON.stringify({ email: email, t: Date.now() })); } catch(e) {}
+        scEnter(email);
+      } else { showLoginError('Admins only. ' + email + ' is not an admin.'); }
+    }, function(err) { showLoginError('Backend (Apps Script) connection failed: ' + err); });
+  } catch(e) { showLoginError('Google userinfo request threw: ' + e.message); }
+}
+function checkOAuthReturn() {
+  const hash = window.location.hash;
+  if (hash && hash.includes('access_token')) {
+    const token = new URLSearchParams(hash.substring(1)).get('access_token');
+    if (token) { history.replaceState({}, '', window.location.pathname); validateWithToken(token); return; }
+  }
+  try {
+    const s = JSON.parse(localStorage.getItem(SC_ADMIN_KEY) || 'null');
+    if (s && s.email && Date.now() - (s.t || 0) < SC_ADMIN_DAYS * 24 * 3600 * 1000) { scEnter(s.email); return; }
+    localStorage.removeItem(SC_ADMIN_KEY);
+  } catch(e) {}
+  goTo('screen-sc-login');
+}
+function toggleLogoutPopup() { const p = document.getElementById('logout-popup'); if (p) p.style.display = p.style.display === 'flex' ? 'none' : 'flex'; }
+function doLogout() {
+  try { localStorage.removeItem(SC_ADMIN_KEY); } catch(e) {}
+  const p = document.getElementById('logout-popup'); if (p) p.style.display = 'none';
+  currentUser = null; currentUserName = 'Guest'; currentTier = 0; isGuest = false;
+  try { updateProfileCorner(); } catch(e) {}
+  goTo('screen-sc-login');
+}
+// Hooks that the shared core may call
+function applyTierGating() {}
+function applyFsSubscriberGating() {}
+function guestLogin() {}
+function showIdInput() {}
+function loginWithId() {}
+function handleGoogleLogin() {}
+function initGoogleAuth() {}
 
 // ── data of the charts (the numbers: SPGO-CHARTS.txt) ──
 const SQ = [['SE','S','SW'], ['E','C','W'], ['NE','N','NW']];                       // squares, South on top
@@ -225,8 +367,8 @@ function drawChart(el, n, cellFn, st) {
 }
 const FCOLS = [1.14, 1.22, 1,1,1,1,1,1,1,1,1, 1.06, 1.05], FROW = 0.943, BROW = 0.853;
 function sizeFull() {
-  const el = document.getElementById('chart-full'); if (!el.offsetParent && !document.getElementById('sec-full').classList.contains('on')) return;
-  const main = document.querySelector('.sc-main'), W = main.clientWidth - 30, H = window.innerHeight - 165;
+  const el = document.getElementById('chart-full'); if (!el.offsetParent) return;
+  const main = document.querySelector('.sc-main'), W = main.clientWidth - 30, H = window.innerHeight - 215;
   const sumC = FCOLS.reduce(function (a, b) { return a + b; }, 0), u = Math.max(30, Math.min(W / sumC, H / (13 * FROW)));
   el.style.setProperty('--u', u + 'px');
   el.style.gridTemplateColumns = FCOLS.map(function (w) { return (w * u) + 'px'; }).join(' ');
@@ -239,7 +381,8 @@ function sizeFull() {
   });
 }
 function sizeBasic() {
-  const el = document.getElementById('chart-basic'), main = document.querySelector('.sc-main'), W = main.clientWidth - 30, H = window.innerHeight - 165;
+  if (!document.getElementById('chart-basic').offsetParent) return;
+  const el = document.getElementById('chart-basic'), main = document.querySelector('.sc-main'), W = main.clientWidth - 30, H = window.innerHeight - 215;
   const u = Math.max(40, Math.min(150, W / 5, H / (5 * BROW)));
   el.style.setProperty('--u', u + 'px'); el.style.gridTemplateColumns = 'repeat(5,' + u + 'px)'; el.style.gridTemplateRows = 'repeat(5,' + (BROW * u) + 'px)';
   const fr = Math.max(3, Math.round(u * 0.035)) + 'px', dv = Math.max(1, Math.round(u * 0.014)) + 'px';
@@ -292,26 +435,43 @@ function loadSpecs() {
   });
 }
 
-// ── left menu ──
+// ── left menu (anchors) + Find ──
 const SECS = [['basic', 'Basic Chart'], ['full', 'Full Chart'], ['words', 'Words + Copy Buttons'], ['fills', 'Direction Fills'], ['momo', 'Momo Star Buttons']];
-let curSec = 'full';
-function showSec(id) {
-  curSec = id;
-  SECS.forEach(function (s) { document.getElementById('sec-' + s[0]).classList.toggle('on', s[0] === id); });
-  Array.prototype.forEach.call(document.getElementById('sc-side').children, function (b) { b.classList.toggle('on', b.dataset.id === id); });
-  if (id === 'basic') sizeBasic(); if (id === 'full') sizeFull();
-  if (id === 'basic' || id === 'full') { const bx = document.querySelector('#sec-' + id + ' .sc-box'); window.scrollTo(0, bx.getBoundingClientRect().top + window.scrollY - 10); }   // the chart box starts at the top of the screen, so the whole chart is in view
+SECS.forEach(function (x) {
+  const a = document.createElement('a'); a.href = '#sec-' + x[0]; a.dataset.id = x[0]; a.textContent = x[1];
+  a.onclick = function (e) { e.preventDefault(); document.getElementById('sec-' + x[0]).scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  document.getElementById('sc-side').appendChild(a);
+});
+function markMenu() {                                                              // the menu item of the section at the top of the screen lights up
+  let cur = SECS[0][0];
+  SECS.forEach(function (x) { const el = document.getElementById('sec-' + x[0]); if (el && !el.classList.contains('sc-hide') && el.getBoundingClientRect().top < 120) cur = x[0]; });
+  Array.prototype.forEach.call(document.getElementById('sc-side').children, function (a) { a.classList.toggle('on', a.dataset.id === cur); });
 }
-SECS.forEach(function (s) { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = s[0]; b.textContent = s[1]; b.onclick = function () { showSec(s[0]); }; document.getElementById('sc-side').appendChild(b); });
+window.addEventListener('scroll', markMenu);
+document.getElementById('sc-find').addEventListener('input', function () {        // Find: keeps the rows / cards / sections that contain the words
+  const q = this.value.trim().toLowerCase(); let any = false;
+  document.querySelectorAll('.sc-sec').forEach(function (sec) {
+    let hit = !q || (sec.dataset.find || '').indexOf(q) >= 0;
+    sec.querySelectorAll('.sc-box').forEach(function (box) {
+      if (box.querySelector('.ch')) { box.classList.toggle('sc-hide', !!q && !hit && !(box.textContent.toLowerCase().indexOf(q) >= 0)); return; }
+      let bh = !q || box.querySelector('.sc-h').textContent.toLowerCase().indexOf(q) >= 0;
+      box.querySelectorAll('.sc-row, .sc-note, .sc-lab').forEach(function (r) { const m = !q || r.textContent.toLowerCase().indexOf(q) >= 0; r.classList.toggle('sc-hide', !m && !bh); if (m) bh = true; });
+      box.classList.toggle('sc-hide', !bh); if (bh) hit = true;
+    });
+    const vis = sec.querySelector('.sc-box:not(.sc-hide)'); sec.classList.toggle('sc-hide', !vis); if (vis) any = true;
+  });
+  document.getElementById('sc-none').classList.toggle('sc-hide', any || !q);
+  sizeAll();
+});
+function sizeAll() { sizeBasic(); sizeFull(); markMenu(); }
 
 const HINT = 'Hover a cell: the <b>top half</b> shows the group text, the <b>bottom half</b> the text of this one cell. Click = copy.';
 ['basic', 'full'].forEach(function (k) { document.getElementById('st-' + k).innerHTML = HINT; });
 drawChart(document.getElementById('chart-basic'), NB, basicCell, document.getElementById('st-basic'));
 drawChart(document.getElementById('chart-full'), NF, fullCell, document.getElementById('st-full'));
-loadSpecs(); showSec('full');
-try { SPGo.applyLinks(document.querySelector('.sc-top')); } catch (e) {}   // the logo comes from links.txt like everywhere
-window.addEventListener('resize', function () { sizeBasic(); sizeFull(); });
-window.addEventListener('load', function () { setTimeout(function () { showSec(curSec); }, 700); });   // the header finishes drawing after load: line the chart up again
+loadSpecs();
+window.addEventListener('resize', sizeAll);
+checkOAuthReturn();
 </script>
 </body>
 </html>
