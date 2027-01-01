@@ -27,12 +27,16 @@ Click: the text goes to the clipboard
 Full chart, lot: one = 【Lot 6 of NW square】   group = 【All Lot 6s】
 Full chart, corner lot: one = 【Lot vi-vi】   group = the same lot in all 4 corners, e.g. 【All corner lots of the 2nd outer ring: ii-ii, iv-iv, vi-vi, viii-viii】
 Full chart, side cell: one = 【Ring 2 cell iv above S square】   group = the same spot on all 4 sides (a quarter turn each), listed in the text
+Fancy chart, big number: one = 【Lot 6 of NW square】   group = 【All Lot 6s】 (same as Full)
+Fancy chart, sub-lot: one = 【Lot 6.1 of NW square】   group = 【All Lot 6.1s】 (Lot 5: also lists SE.1, S.1 ... in the group text)
+Fancy chart, ring cells: the same texts as the Full chart
 Basic chart, lot: one = 【Basic Lot 6】   group = 【All Basic lots】
 Basic chart, corner: one = 【Basic corner 66】   group = 【All 4 Basic corners: 22, 44, 66, 88】
 Basic chart, side cell: one = 【Basic ring cell below Lot 6】   group = the same spot on all 4 sides
 Notes:
 - Every cell of one group copies the SAME group text
 - First cell after a corner and last cell before a corner (clockwise) say so in the group text
+- Fancy chart lots are small: hovering a number or code shows a small bar above it with the group button 📑📑 and this-one button 📑
 - The buttons are only on this page; they are not part of the chart design
 
 ### [[Basic Chart Layout]]  3 x 3 Lo Shu with one ring
@@ -63,20 +67,44 @@ Ring 1 fill: #980000
 Ring 2 fill: #CC4125
 Corner block (2 x 2): the corner lot where both parts are roman (iv-iv) is Ring 2 colour; the other three are Ring 1 colour
 Ring text: #FFFFFF
-Ring font: plain sans-serif ({Arial} / {Calibri} look); kanji in the system Chinese sans. THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
-Ring text size: about 35% of the row height (about 42 px on a 115 px row). THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
+Ring font: {Roboto} (from your Excel); the kanji fall back to the system Chinese sans
+Ring text size: 30 pt (about 40 px), as in your Excel
 Lot fill: #FFFFFF (Lot 5 of each square: direction colour, below)
 Lot text: #000000
 Lot font: {Cormorant Garamond} (same as Basic)
-Lot text size: about 35% of the row height (about 40 px on a 115 px row). THIS IS MY BEST ESTIMATE, NOT A CONFIRMED FACT.
+Lot text size: 30 pt (about 40 px), as in your Excel
 Lot 5 label: the direction in capitals (SE S SW / E C W / NE N NW), same font and size as the numbers, black
 Ring cell borders: dotted, black, 1 px (dots 3 px, gaps 3 px)
 Lot borders (inside a square): solid, black, 1 px
 Square borders (between squares and around the white area): solid, black, 4 px
 Notes:
 - Reading order inside every square: 4 9 2 / 3 5 7 / 8 1 6 (Lot 5 = direction label)
+- The plain layout is measured from your first screenshot; the Fancy layout below is read from your Excel (more exact)
 - Ring 1 and Ring 2 repeat the pattern of the lots beside them: top = lots 4 9 2, bottom = 8 1 6, left = 4 3 8, right = 2 7 6
 - Your Excel marks the top-left Lot 5 as NE; its green fill and its place (South on top) say SE, so this page shows SE. YOU SHOULD VERIFY THIS.
+
+### [[Fancy Chart Layout]]  the Full layout with sub-locations in every lot (sheet "Fancy" of your Excel)
+Applicable: DSS Botan, DSS Fengshui Momo (planned)
+Grid: 13 x 13 cells like the Full layout; every lot is split into 5 places (below)
+Lot size: about 143 x 136 px at the sheet's 100% zoom (1695 x 1568 px for the whole chart)
+Lot split, top row (about 86 px): the big number over the left 2/3, the code .4 over the right 1/3
+Lot split, bottom row (about 50 px): three equal codes .1 .2 .3
+Lot 5 of each square: the big text is the direction (SE ...) and the codes are SE.1 SE.2 SE.3 SE.4
+Ring 1 fill: #980000
+Ring 2 fill: #CC4125
+Ring text: #FFFFFF
+Ring font: {Roboto}
+Ring text size: 30 pt (about 40 px)
+Ring cell sizes: Ring 1 left / right columns 104 / 96 px, Ring 2 left / right columns 113 / 95 px, every ring row 86 px (one lot column wide on top and bottom, two lot rows high on the sides)
+Big number: {Cormorant Garamond}, 30 pt (about 40 px), #000000, centred in its 2/3
+Code (.1 .2 .3 .4): {Chocolate Classical Sans}, 10 pt (about 13 px), #000000, centred in its cell
+Direction labels (SE S SW ...): {Cormorant Garamond}, 30 pt, #000000, on the direction fill
+Ring and lot borders: dotted, black, 1 px
+Square borders (around each 3 x 3 square): solid, black, 3 px ("thick" in the sheet)
+Notes:
+- Big number and its four codes are 5 places: 4, 4.1, 4.2, 4.3, 4.4 (Lot 4 and its four sub-lots)
+- The corner texts (四-四, 四-iv, iv-iv ...) are plain text on this page. In the Excel they are textjoin formulas that show errors outside Google Sheets
+- On a small screen the codes are tiny: use the Full screen button of the chart
 
 ### [[Direction Fills]]  Lot 5 of each square (Full layout)
 SE: #00FF00
