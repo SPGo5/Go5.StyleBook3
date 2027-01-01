@@ -23,7 +23,7 @@
   <meta name="application-name" content="Style Book 3">
   <meta property="og:title" content="Style Book 3 - Charts">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:wght@300;400;600&family=Cormorant+Garamond:wght@400;500;700&family=Caveat+Brush&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:wght@300;400;600&family=Cormorant+Garamond:wght@400;500;700&family=Caveat+Brush&family=Roboto:wght@400;500&family=Chocolate+Classical+Sans&display=swap" rel="stylesheet">
   <link rel="icon" href="https://i.postimg.cc/xdMpQc0x/1000081369.png">
   <link rel="apple-touch-icon" href="https://i.postimg.cc/xdMpQc0x/1000081369.png">
   <meta property="og:image" content="https://i.postimg.cc/xdMpQc0x/1000081369.png">
@@ -72,8 +72,21 @@ body.sc-in .sc-side { display: flex; }
 .ch .thin { border: 1px solid #000; }
 #chart-basic .r1 { font-family: 'Caveat Brush', cursive; font-size: calc(var(--u) * 0.34); }
 #chart-basic .lot { font-size: calc(var(--u) * 0.37); }
-#chart-full .r1, #chart-full .r2 { font-family: Arial, 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: calc(var(--u) * 0.34); }
+#chart-full .r1, #chart-full .r2, #chart-fancy .r1, #chart-fancy .r2 { font-family: Roboto, 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: calc(var(--u) * 0.34); }
 #chart-full .lot { font-size: calc(var(--u) * 0.35); }
+#chart-fancy .r1, #chart-fancy .r2 { font-size: calc(var(--k) * 40px); }
+#chart-fancy .lot { display: grid; grid-template-columns: 46fr 46fr 51fr; grid-template-rows: 86fr 50fr; padding: 0; background: #fff; border: 1px dotted #000; }
+#chart-fancy .lot > div { display: flex; align-items: center; justify-content: center; color: #000; cursor: default; }
+#chart-fancy .lot .n { grid-column: 1 / 3; grid-row: 1; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: calc(var(--k) * 40px); }
+#chart-fancy .lot .c { font-family: 'Chocolate Classical Sans', sans-serif; font-size: max(7px, calc(var(--k) * 13.3px)); }
+#chart-fancy .lot .c4 { grid-column: 3; grid-row: 1; }
+#chart-fancy .lot .c1 { grid-column: 1; grid-row: 2; } #chart-fancy .lot .c2 { grid-column: 2; grid-row: 2; } #chart-fancy .lot .c3 { grid-column: 3; grid-row: 2; }
+#chart-fancy .lot > div.hl { box-shadow: inset 0 0 0 3px #FFD24D; background: rgba(255,210,77,0.25); }
+.sc-tb { position: fixed; z-index: 99990; display: none; gap: 4px; padding: 4px; border-radius: 10px; background: #000073; border: 1px solid var(--sky); }
+.sc-tb button { border: 0; border-radius: 7px; background: var(--dim); color: #fff; font-size: 15px; padding: 5px 9px; cursor: pointer; font-family: 'Crimson Pro', serif; }
+.sc-tb button:hover { background: rgba(0,191,255,0.35); }
+.sc-fsbtn { float: right; margin-right: 64px; border: 1px solid var(--border); background: var(--dim); color: #fff; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-family: 'Crimson Pro', serif; font-size: 14px; }
+.sc-box:fullscreen { background: #00004a; padding: 12px; overflow: auto; }
 .ch .hv { display: none; position: absolute; inset: 0; flex-direction: column; background: rgba(0,0,115,0.72); z-index: 2; }
 .ch > div:hover .hv { display: flex; }
 .ch .hv button { flex: 1; border: 0; background: none; color: #fff; font-size: calc(var(--u) * 0.26); line-height: 1; cursor: pointer; padding: 0; }
@@ -125,6 +138,8 @@ body.sc-in .sc-side { display: flex; }
 </div>
 
 
+<div class="sc-tb" id="sc-tb"><button type="button" id="tb-g">📑📑 Group</button><button type="button" id="tb-o">📑 This one</button></div>
+
 <div class="sc-topbar"><img id="sc-logo" data-link="logo-stylebook" data-alt-emoji="📘" alt=""><div class="t">SPGo Style Book 3 - Charts</div><input class="sc-find" id="sc-find" type="search" placeholder="Find" autocomplete="off"></div>
 
 <!-- LOGIN (admins only) -->
@@ -160,6 +175,11 @@ body.sc-in .sc-side { display: flex; }
         <div class="sc-box"><div class="sc-h">Full Chart Layout</div><div class="sc-sub">Hover a cell: top half = group, bottom half = this one cell.</div>
           <div class="sc-stage"><div id="chart-full" class="ch"></div></div><div class="sc-status" id="st-full"></div></div>
         <div id="spec-full"></div>
+      </div>
+      <div class="sc-sec" id="sec-fancy" data-find="fancy chart layout sub-locations">
+        <div class="sc-box" id="fancy-box"><button type="button" class="sc-fsbtn" id="fancy-fs">⛶ Full screen</button><div class="sc-h">Fancy Chart Layout</div><div class="sc-sub">Full layout with 4 sub-locations in every lot. Hover a number or a code: a small bar shows the group button and the this-one button.</div>
+          <div class="sc-stage"><div id="chart-fancy" class="ch"></div></div><div class="sc-status" id="st-fancy"></div></div>
+        <div id="spec-fancy"></div>
       </div>
       <div class="sc-sec" id="sec-words"><div id="spec-words"></div></div>
       <div class="sc-sec" id="sec-fills"><div id="spec-fills"></div></div>
@@ -392,6 +412,73 @@ function sizeBasic() {
   });
 }
 
+
+// ── FANCY chart: the Full layout with 5 places in every lot ──
+const FY_COLS = [104, 113, 143,143,143,143,143,143,143,143,143, 95, 96], FY_ROWS = [86, 86, 136,136,136,136,136,136,136,136,136, 86, 86];
+function fancyPlace(r, c, part) {                                                  // part: 'n' (big number) or 1..4
+  const br = Math.floor((r - 2) / 3), bc = Math.floor((c - 2) / 3), n = LOT[(r - 2) % 3][(c - 2) % 3], sq = SQ[br][bc];
+  const lab = n === 5 ? sq : String(n);
+  if (part === 'n') return { text: lab, one: '【Lot ' + n + ' of ' + sq + ' square】', all: '【All Lot ' + n + 's】' };
+  const list = n === 5 ? ' (' + ['SE','S','SW','E','C','W','NE','N','NW'].map(function (d) { return d + '.' + part; }).join(', ') + ')' : '';
+  return { text: lab + '.' + part, one: '【Lot ' + n + '.' + part + ' of ' + sq + ' square】', all: '【All Lot ' + n + '.' + part + 's' + list + '】' };
+}
+let tbTimer = null, tbCur = null;
+function tbHide() { clearTimeout(tbTimer); tbTimer = setTimeout(function () { document.getElementById('sc-tb').style.display = 'none'; clearHl(); }, 250); }
+function clearHl() { document.querySelectorAll('#chart-fancy .hl').forEach(function (e) { e.classList.remove('hl'); }); }
+function drawFancy(el, st) {
+  el.innerHTML = ''; const places = [];
+  const tb = document.getElementById('sc-tb'); document.getElementById('fancy-box').appendChild(tb);   // inside the box, so it also shows in full screen
+  const bg = document.getElementById('tb-g'), bo = document.getElementById('tb-o');
+  tb.onmouseenter = function () { clearTimeout(tbTimer); }; tb.onmouseleave = tbHide;
+  function attach(div, x) {
+    x.el = div; places.push(x);
+    div.onmouseenter = function () {
+      clearTimeout(tbTimer); tbCur = x; tb.style.display = 'flex';
+      const r = div.getBoundingClientRect(), w = tb.offsetWidth, h = tb.offsetHeight;
+      let top = r.top - h + 2; if (top < 64) top = r.bottom - 2;
+      tb.style.left = Math.max(4, Math.min(window.innerWidth - w - 4, r.left + r.width / 2 - w / 2)) + 'px'; tb.style.top = top + 'px';
+      clearHl(); div.classList.add('hl'); st.className = 'sc-status'; st.innerHTML = '<b>This exact one</b> ▸ ' + esc(x.one) + '<br><b>Its group</b> ▸ ' + esc(x.all);
+    };
+    div.onmouseleave = tbHide;
+  }
+  for (let r = 0; r < NF; r++) for (let c = 0; c < NF; c++) {
+    const d = document.createElement('div');
+    if (r >= 2 && r <= NF - 3 && c >= 2 && c <= NF - 3) {
+      d.className = 'lot';
+      const n = LOT[(r - 2) % 3][(c - 2) % 3], sq = SQ[Math.floor((r - 2) / 3)][Math.floor((c - 2) / 3)];
+      if (n === 5) d.style.background = SQC[sq];
+      [['n', 'n'], [4, 'c c4'], [1, 'c c1'], [2, 'c c2'], [3, 'c c3']].forEach(function (p) {
+        const e = document.createElement('div'); e.className = p[1]; const x = fancyPlace(r, c, p[0]); x.part = p[0]; e.textContent = x.text; d.appendChild(e); attach(e, x);
+      });
+    } else {
+      const x = fullCell(r, c); d.className = (x.cls || (r <= 1 || r >= NF - 2 ? 'r2' : 'r2')) + ' dot';
+      if (x.kind === 'side' || x.kind === 'corner') d.className = x.cls + ' dot';
+      const t = document.createElement('span'); t.textContent = x.text; d.appendChild(t); attach(d, x);
+    }
+    el.appendChild(d);
+  }
+  bg.onclick = function () { if (tbCur) copyText(tbCur.all, st); }; bo.onclick = function () { if (tbCur) copyText(tbCur.one, st); };
+  bg.onmouseenter = function () { if (!tbCur) return; clearHl(); places.filter(function (y) { return y.all === tbCur.all; }).forEach(function (y) { y.el.classList.add('hl'); }); st.className = 'sc-status'; st.innerHTML = '<b>Copy locations of this group</b> ▸ ' + esc(tbCur.all); };
+  bo.onmouseenter = function () { if (!tbCur) return; clearHl(); tbCur.el.classList.add('hl'); st.className = 'sc-status'; st.innerHTML = '<b>Copy location of this exact one</b> ▸ ' + esc(tbCur.one); };
+}
+function sizeFancy() {
+  const el = document.getElementById('chart-fancy'); if (!el.offsetParent) return;
+  const box = document.getElementById('fancy-box'), fs = document.fullscreenElement === box;
+  const W = (fs ? window.innerWidth : document.querySelector('.sc-main').clientWidth) - 40, H = fs ? window.innerHeight - 130 : window.innerHeight - 215;
+  const sw = FY_COLS.reduce(function (a, b) { return a + b; }, 0), sh = FY_ROWS.reduce(function (a, b) { return a + b; }, 0), k = Math.min(W / sw, H / sh);
+  el.style.setProperty('--k', k); el.style.setProperty('--u', (k * 143) + 'px');
+  el.style.gridTemplateColumns = FY_COLS.map(function (w) { return (w * k) + 'px'; }).join(' ');
+  el.style.gridTemplateRows = FY_ROWS.map(function (h) { return (h * k) + 'px'; }).join(' ');
+  const thick = Math.max(2, Math.round(k * 3)) + 'px solid #000';
+  Array.prototype.forEach.call(el.children, function (d, i) {
+    if (!d.classList.contains('lot')) return; const r = Math.floor(i / 13), c = i % 13;
+    d.style.borderLeft = (c - 2) % 3 === 0 ? thick : ''; d.style.borderRight = (c - 2) % 3 === 2 ? thick : '';
+    d.style.borderTop = (r - 2) % 3 === 0 ? thick : ''; d.style.borderBottom = (r - 2) % 3 === 2 ? thick : '';
+  });
+}
+document.getElementById('fancy-fs').onclick = function () { const b = document.getElementById('fancy-box'); if (document.fullscreenElement) document.exitFullscreen(); else if (b.requestFullscreen) b.requestFullscreen(); };
+document.addEventListener('fullscreenchange', function () { setTimeout(sizeFancy, 60); });
+
 // ── spec cards from SPGO-CHARTS.txt ──
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 function cbtn(v) { return '<button type="button" class="cb" data-copy="' + v + '" title="Copy ' + v + '">📑</button>'; }
@@ -429,14 +516,14 @@ function loadSpecs() {
   fetch('SPGO-CHARTS.txt', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }).then(function (t) {
     const cards = parseSpecs(t), by = {}; cards.forEach(function (c) { by[c.title] = c; });
     const put = function (id, titles) { const el = document.getElementById(id); titles.forEach(function (n) { if (by[n]) el.appendChild(drawCard(by[n])); }); };
-    put('spec-basic', ['Basic Chart Layout']); put('spec-full', ['Full Chart Layout']);
+    put('spec-basic', ['Basic Chart Layout']); put('spec-full', ['Full Chart Layout']); put('spec-fancy', ['Fancy Chart Layout']);
     put('spec-words', ['Chart Words', 'Copy Buttons']); put('spec-fills', ['Direction Fills']); put('spec-momo', ['Momo Star Buttons']);
     if (!cards.length) document.getElementById('spec-full').innerHTML = '<div class="sc-box sc-sub">SPGO-CHARTS.txt was not found next to this page.</div>';
   });
 }
 
 // ── left menu (anchors) + Find ──
-const SECS = [['basic', 'Basic Chart'], ['full', 'Full Chart'], ['words', 'Words + Copy Buttons'], ['fills', 'Direction Fills'], ['momo', 'Momo Star Buttons']];
+const SECS = [['basic', 'Basic Chart'], ['full', 'Full Chart'], ['fancy', 'Fancy Chart'], ['words', 'Words + Copy Buttons'], ['fills', 'Direction Fills'], ['momo', 'Momo Star Buttons']];
 SECS.forEach(function (x) {
   const a = document.createElement('a'); a.href = '#sec-' + x[0]; a.dataset.id = x[0]; a.textContent = x[1];
   a.onclick = function (e) { e.preventDefault(); document.getElementById('sec-' + x[0]).scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -463,12 +550,14 @@ document.getElementById('sc-find').addEventListener('input', function () {      
   document.getElementById('sc-none').classList.toggle('sc-hide', any || !q);
   sizeAll();
 });
-function sizeAll() { sizeBasic(); sizeFull(); markMenu(); }
+function sizeAll() { sizeBasic(); sizeFull(); sizeFancy(); markMenu(); }
 
 const HINT = 'Hover a cell: the <b>top half</b> shows the group text, the <b>bottom half</b> the text of this one cell. Click = copy.';
 ['basic', 'full'].forEach(function (k) { document.getElementById('st-' + k).innerHTML = HINT; });
+document.getElementById('st-fancy').innerHTML = 'Hover a number or a code: a small bar appears with <b>📑📑 Group</b> and <b>📑 This one</b>. Click = copy.';
 drawChart(document.getElementById('chart-basic'), NB, basicCell, document.getElementById('st-basic'));
 drawChart(document.getElementById('chart-full'), NF, fullCell, document.getElementById('st-full'));
+drawFancy(document.getElementById('chart-fancy'), document.getElementById('st-fancy'));
 loadSpecs();
 window.addEventListener('resize', sizeAll);
 checkOAuthReturn();
